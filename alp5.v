@@ -163,7 +163,7 @@ end
 
  
  //counter
-always @(*) begin
+ always @(clk) begin
     if (clk[0] & ~cl[0])
        cl[0] = 1;
     else
@@ -173,7 +173,7 @@ end
 assign itx[1] = (clk[0] & cl[0]);
 
 
-always @(*) begin
+ always @(clk) begin
     if (itx[1] & ~cl[1])
        cl[1] = 1;
     else
@@ -183,7 +183,7 @@ end
 assign itx[2] = (itx[1] & cl[1]);
 
 
-always @(*) begin
+ always @(clk) begin
     if (itx[2] & ~cl[2])
        cl[2] = 1;
     else
@@ -193,7 +193,7 @@ end
 assign itx[3] = (itx[2] & cl[2]);
 
 
-always @(*) begin
+ always @(clk) begin
     if (itx[3] & ~cl[3])
        cl[3] = 1;
     else
@@ -203,7 +203,7 @@ end
 assign itx[4] = (itx[3] & cl[3]);
 
 
-always @(*) begin
+ always @(clk) begin
     if (itx[4] & ~cl[4])
        cl[4] = 1;
     else
@@ -213,7 +213,7 @@ end
 assign itx[5] = (itx[4] & cl[4]);
 
 
-always @(*) begin
+ always @(clk) begin
     if (itx[5] & ~cl[5])
        cl[5] = 1;
     else
@@ -223,7 +223,7 @@ end
 assign itx[6] = (itx[5] & cl[5]);
 
 
-always @(*) begin
+ always @(clk) begin
     if (itx[6] & ~cl[6])
        cl[6] = 1;
     else
@@ -232,7 +232,7 @@ always @(*) begin
 end
 assign itx[7] = (itx[6] & cl[6]);
 
-always @(*) begin
+ always @(clk) begin
     if (itx[7] & ~cl[7])
        cl[7] = 1;
     else
