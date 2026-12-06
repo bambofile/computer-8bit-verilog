@@ -52,8 +52,11 @@ wire [7:0] ct1A1 ,ct1A2 ,ct1A3 ,ct1A4 ,ct1A5 ,ct1A6 ,ct1A7 ,ct1A8;
 wire [3:0] stA1 ,stA2 ,stA3 ,stA4 ,stA5 ,stA6 ,stA7 ,stA8;
 wire [5:0] modeA1 ,modeA2 ,modeA3 ,modeA4 ,modeA5 ,modeA6 ,modeA7 ,modeA8;
 wire [0:0] modeifA1 ,modeifA2 ,modeifA3 ,modeifA4 ,modeifA5 ,modeifA6 ,modeifA7 ,modeifA8;
-//code
 
+
+ 
+ 
+//code
 assign ctA1 = 0; assign ct1A1 = 0; assign stA1 = 0; assign modeA1 = 0; assign modeifA1 = 0; //line 1
 
 assign ctA2 = 0; assign ct1A2 = 0; assign stA2 = 0; assign modeA2 = 0;assign modeifA1 = 0;  //line 2
@@ -85,9 +88,12 @@ assign ct1[7:0] = ((ct1A1[7:0] & {8{ln1}}) | (ct1A2[7:0] & {8{ln2}}) | (ct1A3[7:
 assign st[3:0] = ((stA1[3:0] & {4{ln1}}) | (stA2[3:0] & {4{ln2}}) | (stA3[3:0] & {4{ln3}}) | (stA4[3:0] & {4{ln4}}) | (stA5[3:0] & {4{ln5}}) | (stA6[3:0] & {4{ln6}}) | (stA7[3:0] & {4{ln7}}) | (stA8[3:0] & {4{ln8}}));
 assign mode[5:0] = ((modeA1[5:0] & {6{ln1}}) | (modeA2[5:0] & {6{ln2}}) | (modeA3[5:0] & {6{ln3}}) | (modeA4[5:0] & {6{ln4}}) | (mode[5:0] & {6{ln5}}) | (modeA6[5:0] & {6{ln6}}) | (modeA7[5:0] & {6{ln7}}) | (modeA8[5:0] & {6{ln8}}));
 assign modeif = ((modeA1[0] & ln1) | (modeA2[0] & ln2) | (modeA3[0] & ln3) | (modeA4[0] & ln4) | (mode[0] & ln5) | (modeA6[0] & ln6) | (modeA7[0] & ln7) | (modeA8[0] & ln8));
-//input
 
+ 
+ 
 
+ 
+ //input
 always @(posedge out) begin
    if (|(nuttela1[7:0])) begin
       D1 = 0;
@@ -120,6 +126,8 @@ assign Z1 = 1;
 assign m1 = 0; // set 1 if minus left number
 assign m2 = 0; //set 1 if minus right number
 
+
+ 
 initial begin
     clk = 1;
     cl = 0;
@@ -133,22 +141,27 @@ initial begin
     if1 = 0;
 end
 
-//program counter
 
+ 
+//program counter
 always begin
    clk[0] = 0; //clock
    #5;
    clk[0] = 1;
    #5;
 end
+ 
 //jump
 always @(posedge clk) begin
    if (bf[3] & clk[0]) begin //0 cl
       cl = 0;
+      #1;
       cl = ct;
    end
 end
 
+
+ 
  //counter
 always @(*) begin
     if (clk[0] & ~cl[0])
@@ -228,6 +241,8 @@ always @(*) begin
 end
 assign itx[8] = (itx[7] & cl[7]);
 
+
+ 
 //instruc 
 assign mode1[5:0] = ~mode[5:0];
 assign bf[0] = mode[0] & mode1[1] & mode1[2] & if1; //instruc
@@ -246,6 +261,8 @@ assign cm1[7:0] = ct1[7:0] & {8{bf[0]}};   //instruc
 
 assign if2 = |({8{Z1}} ^ (ct[7:0] & {8{bf1}}));   //if
 
+
+ 
 //save if
 always @(cl) begin
     if (modeif & ~if2)
@@ -254,8 +271,14 @@ always @(cl) begin
        if1 = 1;
 end
 
+
+ 
 //for minus
 assign M = mgg ^ mgg1;
+
+
+
+ 
 //what bigger module
 assign c[14] = d[7] & gf[15];
 assign c[15] = s[7] & gf[15];
@@ -332,6 +355,9 @@ assign ex[1] = fg[1] ^ c[1];
 
 assign exx1 = ex[0] ^ ex[3] ^ ex[5] ^ ex[7] ^ ex[9] ^ ex[11] ^ ex[13] ^ ex[15]; //left bigger
 assign exx2 = ex[1] ^ ex[2] ^ ex[4] ^ ex[6] ^ ex[8] ^ ex[10] ^ ex[12] ^ ex[14]; //right bigger
+
+
+ 
 //for minus
 assign vs = exx2 & mgg1;
 
@@ -340,6 +366,9 @@ assign k2 = ~(k1);
 
 assign al = (d & {8{k1}}) | (s & {8{k2}});
 assign bl = (s & {8{k1}}) | (d & {8{k2}});
+
+
+ 
 //ALP
 assign B[0] = M;
 assign A[2] = bl[0] ^ M;
@@ -417,7 +446,10 @@ assign fff = M ^ (exx2 & mgg1) ^ (exx1 & mgg);
 assign W[7:0] = Z[7:0];
 assign W[8] = fff;
 
-//REG
+
+
+ 
+//REG SYSTEM
 assign ct[7:5] = ~ct2[7:5];
 assign cv[5:0] = ~ct[5:0];
 assign cv1[5:0] = ~ct1[5:0];
@@ -481,9 +513,13 @@ always @(|(ct[7:5])) begin
       r5 = 0;
 end
 
-
+ 
+//output reg
 assign nuttela1 = ({9{out}} & (({9{cf1[0]}} & r1[8:0]) | ({9{cf1[1]}} & r2[8:0]) | ({9{cf1[2]}} & r3[8:0]) | ({9{cf1[3]}} & r4[8:0]) | ({9{cf1[4]}} & r5[8:0])));
 assign nuttela2 = ({9{out}} & (({9{cf2[0]}} & r1[8:0]) | ({9{cf2[1]}} & r2[8:0]) | ({9{cf2[2]}} & r3[8:0]) | ({9{cf2[3]}} & r4[8:0]) | ({9{cf2[4]}} & r5[8:0])));
+
+
+ 
 initial begin
     #1;
 $display("help info");
