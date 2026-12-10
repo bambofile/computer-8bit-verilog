@@ -87,7 +87,6 @@ end
  
 
 //code
-
 assign ctA1 = 0; assign ct1A1 = 5; assign stA1 = 0; assign modeA1 = 3; assign modeifA1 = 0; //line 1
 
 assign ctA2 = 64; assign ct1A2 = 2; assign stA2 = 0; assign modeA2 = 1;assign modeifA1 = 0;  //line 2
@@ -107,6 +106,8 @@ assign ctA8 = 0; assign ct1A8 = 0; assign stA8 = 0; assign modeA8 = 0; assign mo
 //32 out
 //64 save
 //96 delete
+
+//parser 
 assign cl1[7:0] = ~cl[7:0];
 assign ln1 = (cl == 1);
 assign ln2 = (cl == 2);
@@ -122,9 +123,9 @@ assign ct1[7:0] = ((ct1A1[7:0] & {8{ln1}}) | (ct1A2[7:0] & {8{ln2}}) | (ct1A3[7:
 assign st[3:0] = ((stA1[3:0] & {4{ln1}}) | (stA2[3:0] & {4{ln2}}) | (stA3[3:0] & {4{ln3}}) | (stA4[3:0] & {4{ln4}}) | (stA5[3:0] & {4{ln5}}) | (stA6[3:0] & {4{ln6}}) | (stA7[3:0] & {4{ln7}}) | (stA8[3:0] & {4{ln8}}));
 assign mode[5:0] = ((modeA1[5:0] & {6{ln1}}) | (modeA2[5:0] & {6{ln2}}) | (modeA3[5:0] & {6{ln3}}) | (modeA4[5:0] & {6{ln4}}) | (modeA5[5:0] & {6{ln5}}) | (modeA6[5:0] & {6{ln6}}) | (modeA7[5:0] & {6{ln7}}) | (modeA8[5:0] & {6{ln8}}));
 assign modeif = ((modeA1[0] & ln1) | (modeA2[0] & ln2) | (modeA3[0] & ln3) | (modeA4[0] & ln4) | (modeA5[0] & ln5) | (modeA6[0] & ln6) | (modeA7[0] & ln7) | (modeA8[0] & ln8));
-//input
 
-
+    
+    //input
 always @(posedge out) begin
    if (|(nuttela1[7:0]))
       D1 = nuttela1;
@@ -142,7 +143,8 @@ end
 always @(posedge st[1]) begin
    D2 <= 0;
 end 
-
+    
+//minus
 assign m1 = 0; // set 1 if minus left number
 assign m2 = 0; //set 1 if minus right number
  
@@ -179,8 +181,11 @@ always @(posedge cl) begin
        if1 <= 1;
 end
 
+    
 //for minus
 assign M = mgg ^ mgg1;
+
+    
 //what bigger module
 assign c[14] = d[7] & gf[15];
 assign c[15] = s[7] & gf[15];
@@ -257,7 +262,9 @@ assign ex[1] = fg[1] ^ c[1];
 
 assign exx1 = ex[0] ^ ex[3] ^ ex[5] ^ ex[7] ^ ex[9] ^ ex[11] ^ ex[13] ^ ex[15]; //left bigger
 assign exx2 = ex[1] ^ ex[2] ^ ex[4] ^ ex[6] ^ ex[8] ^ ex[10] ^ ex[12] ^ ex[14]; //right bigger
-//for minus
+
+    
+    //for minus
 assign vs = exx2 & mgg1;
 
 assign k1 = ~(vs);
@@ -265,6 +272,10 @@ assign k2 = ~(k1);
 
 assign al = (d & {8{k1}}) | (s & {8{k2}});
 assign bl = (s & {8{k1}}) | (d & {8{k2}});
+
+
+
+    
 //ALP
 assign B[0] = M;
 assign A[2] = bl[0] ^ M;
@@ -342,6 +353,8 @@ assign fff = M ^ (exx2 & mgg1) ^ (exx1 & mgg);
 assign W[7:0] = Z[7:0];
 assign W[8] = fff;
 
+
+    
 //REG
 assign ct2[7:5] = ~ct[7:5];
 assign cv[5:0] = ~ct[5:0];
